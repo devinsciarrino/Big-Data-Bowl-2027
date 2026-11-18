@@ -10,6 +10,7 @@ regular-season performance. See PLAN.md for rules, rubric, timeline and ideas.
 - `uv run python scripts/build_drive.py` → `data/processed/drive/*.parquet` (~seconds)
 - `uv run python scripts/analyze_drive.py` → trait models + correlations (~40 s)
 - `uv run python scripts/analyze_drive_ml.py` → engineered features, MLP/ridge CV, controls, screen (~6 min)
+- `uv run python scripts/analyze_passpro.py` → pass-pro drill/game metrics + links A/B/C (~20 s)
 - `uv run pytest -q tests` · `uv run ruff check .`
 
 ## Layout
@@ -40,6 +41,9 @@ regular-season performance. See PLAN.md for rules, rubric, timeline and ideas.
 - `src/bdb27/drive_ml.py`: nested-CV mean/ridge/MLP harness + `feature_screen` (univariate,
   global permutation test). At n ~ 79 the multivariate models have ~no power (see PLAN.md,
   Result 2); prefer few, pre-specified features or univariate screens.
+- `src/bdb27/passpro.py` / `passpro_models.py`: pass sets (drop drill vs game) and lateral
+  redirects (mirror/wave vs game) with one definition each side; links A/B/C. The two drop reps
+  are mirror-image versions; keep them separate (`drop_R` / `drop_L`). Result 3 is null.
 - Missing metrics are null, not NaN (`fill_nan(None)`), so flags derived from them stay null.
 - `notebooks/`: numbered exploration notebooks.
 - `figures/`: exported figures for the writeup. `writeup/`: writeup drafts.

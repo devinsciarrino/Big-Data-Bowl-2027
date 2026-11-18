@@ -166,6 +166,32 @@ lineman (65–79 linemen with ≥ 20 drive snaps).
   football-motivated features to test; (b) pass protection, where pass plays are labeled, the
   drop/mirror/wave drills are same-movement analogs, and pressure outcomes are per player.
 
+### Result 3 (2026-11-18): pass protection: drill ≠ game movement ≠ pressure
+`scripts/analyze_passpro.py` → `bdb27.passpro`, `bdb27.passpro_models`. Pre-specified metrics.
+- **Same-movement metrics** (one definition in drill and game): set = time to 1 yd along the set
+  line, peak set speed, distance at 1.0 s (drop drill set phase vs every game pass-block snap);
+  lateral redirects = sign flips of lateral velocity (mirror/wave shuffle phase vs game).
+  Typical values match: time to 1 yd 0.68 s drill / 0.64 s game.
+- **Reliability:** game set metrics split-half 0.96–0.98, adjusted pressure (peak pressure
+  probability) 0.85. But the **drop drill doesn't agree with itself** (rep-to-rep r ≈ 0): the
+  two reps are mirror-image versions (break right / break left), and with no orientation in
+  Combine tracking we can't tell which matches a lineman's game side. Game redirects are
+  rare (3% of snaps with a clean lateral flip) and unreliable (split-half ≤ 0.39); dropped.
+- **Team confound:** team explains 27–50% of position-adjusted game set metrics (chance ≈ 26%
+  at ~3.7 linemen per team); get-off 0.50, set speed 0.38. Part of the "stable trait" is the
+  protection scheme / QB drop.
+- **Links** (89 linemen ≥ 100 pass-block snaps, within-position Spearman, 95% bootstrap CI):
+  A game set → pressure (disjoint snap halves): |r| ≤ 0.12, all CIs include 0.
+  B drill → same game metric: r −0.01 to +0.07, all CIs include 0.
+  C drill/measurable → pressure: 2 of 21 CIs exclude 0, both the left-break drop rep and in the
+  *unfavorable* direction (faster drill set → more pressure, r ≈ +0.3); ~1 expected by chance,
+  and with A and B null there's no path for it. Arm length, weight, 10-yd, shuttle, 3-cone: ~0.
+- **Takeaway across Results 1–3:** for OL, the lineman's own tracked movement explains little of
+  his outcomes, and Combine movement predicts neither. The binding limits are no defender
+  tracking (we can't see who won the rep) and ~80–90 linemen. Groups whose outcomes are visible
+  without defender tracking may fit the prompt better (DL: `player_get_off`, pressures; WR/TE:
+  route drills that match game routes, `separation_at_pass_forward`).
+
 ### Metrics to compare (same definition in drill and game)
 Get-off (time to first movement / first 1 yd), lateral acceleration and top lateral speed,
 time to 5 yd lateral, depth lost (how far he drops behind the line), path tightness (distance
