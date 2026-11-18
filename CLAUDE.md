@@ -9,6 +9,7 @@ regular-season performance. See PLAN.md for rules, rubric, timeline and ideas.
   it writes `ol_sides.parquet`)
 - `uv run python scripts/build_drive.py` → `data/processed/drive/*.parquet` (~seconds)
 - `uv run python scripts/analyze_drive.py` → trait models + correlations (~40 s)
+- `uv run python scripts/analyze_drive_ml.py` → engineered features, MLP/ridge CV, controls, screen (~6 min)
 - `uv run pytest -q tests` · `uv run ruff check .`
 
 ## Layout
@@ -34,6 +35,11 @@ regular-season performance. See PLAN.md for rules, rubric, timeline and ideas.
   Pulls (`pulls.py`) are parked until the pull-vs-zone labeling question is settled.
 - `src/bdb27/drive_models.py`: Combine trait → game drive outcome mixed models. Always control
   T/G/C position (not just T vs. interior). Result so far is null (see PLAN.md, Result 1).
+- `src/bdb27/combine_features.py`: generic kinematic features for every OL drill rep
+  (`rep_features`), per-lineman means, `<drill>__<feature>` columns.
+- `src/bdb27/drive_ml.py`: nested-CV mean/ridge/MLP harness + `feature_screen` (univariate,
+  global permutation test). At n ~ 79 the multivariate models have ~no power (see PLAN.md,
+  Result 2); prefer few, pre-specified features or univariate screens.
 - Missing metrics are null, not NaN (`fill_nan(None)`), so flags derived from them stay null.
 - `notebooks/`: numbered exploration notebooks.
 - `figures/`: exported figures for the writeup. `writeup/`: writeup drafts.

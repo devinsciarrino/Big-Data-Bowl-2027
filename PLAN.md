@@ -144,6 +144,28 @@ lineman (65–79 linemen with ≥ 20 drive snaps).
   skill the Combine misses. Next question: does in-game get-off matter (run EPA at his gap,
   games started)? If yes, it's a finding NFL evaluators can use.
 
+### Result 2 (2026-11-18): MLP + engineered features: still no signal, and the MLP can't see any
+`scripts/analyze_drive_ml.py` → `bdb27.combine_features`, `bdb27.drive_ml`.
+- **Features:** 187 engineered per lineman from all 11 OL drills (generic kinematics per rep:
+  burst, peak speed/accel/decel, redirects + speed kept through them, smoothness; the 40's speed
+  curve) + measurables, centered within T/G/C, with per-drill missing flags. No OL drill tracks a
+  ball or cue, so there's no reaction-time feature to match game get-off.
+- **Models:** repeated 5-fold CV over 79 linemen, tuning nested inside folds. Mean baseline,
+  ridge, MLP: **every model R² ≤ the mean baseline** (all −0.01 to −0.09) on all 5 outcomes.
+- **The harness has no power at this n:** positive control (tracked 40 → 10-yd split) only
+  R² 0.02–0.13; planted single-feature signal at r = 0.5 → CV R² −0.03 to −0.08. With ~150
+  features and 79 players, a multivariate model (MLP especially) can't recover realistic effects.
+  The MLP null is uninformative; don't put it in the writeup as evidence.
+- **Univariate screen** (more powerful): within-position Spearman of each of 149 features, global
+  permutation test on Σr². p = 0.30–0.90 for all 5 outcomes. Top |r| 0.28–0.36 ≈ the expected
+  max of 149 noise correlations.
+- Weak recurring hint (hypothesis only): quicker *starts* in drills (screen drill speed at
+  0.3–0.5 s, 40 peak accel) go with *less* drive after contact (r ≈ −0.35).
+- **Takeaway:** the bottleneck is n (79 linemen) and the lack of a same-movement match, not
+  model flexibility. More Combine features won't bridge it. Ways forward: (a) pre-register a few
+  football-motivated features to test; (b) pass protection, where pass plays are labeled, the
+  drop/mirror/wave drills are same-movement analogs, and pressure outcomes are per player.
+
 ### Metrics to compare (same definition in drill and game)
 Get-off (time to first movement / first 1 yd), lateral acceleration and top lateral speed,
 time to 5 yd lateral, depth lost (how far he drops behind the line), path tightness (distance
