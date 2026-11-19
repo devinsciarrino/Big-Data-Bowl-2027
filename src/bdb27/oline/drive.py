@@ -21,7 +21,7 @@ import numpy as np
 import polars as pl
 
 from bdb27.data import load
-from bdb27.pulls import combine_ol_ids, onset_index
+from bdb27.oline.pulls import combine_ol_ids, onset_index
 
 DRIVE_ONSET_SPEED = 0.5  # yd/s; Combine 40 reps start already moving at ~0.6 yd/s
 DRIVE_ONSET_FRAMES = 2

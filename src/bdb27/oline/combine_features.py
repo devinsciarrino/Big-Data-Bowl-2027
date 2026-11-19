@@ -15,7 +15,7 @@ import numpy as np
 import polars as pl
 
 from bdb27.data import load
-from bdb27.pulls import combine_ol_ids, onset_index
+from bdb27.oline.pulls import combine_ol_ids, onset_index
 
 DRILLS = {  # drill_name -> short key (two mirror spellings merge)
     "FORTY_YARD_DASH": "forty",

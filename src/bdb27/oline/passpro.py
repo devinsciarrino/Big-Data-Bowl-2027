@@ -24,9 +24,9 @@ from __future__ import annotations
 import numpy as np
 import polars as pl
 
-from bdb27.combine_features import drill_frames
 from bdb27.data import load
-from bdb27.pulls import combine_ol_ids, onset_index, run_snap_frames
+from bdb27.oline.combine_features import drill_frames
+from bdb27.oline.pulls import combine_ol_ids, onset_index, run_snap_frames
 
 ONSET_SPEED, ONSET_FRAMES = 0.5, 2
 SET_WINDOW = 1.2  # s after onset

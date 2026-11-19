@@ -27,8 +27,8 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from bdb27 import drive_models as dm
-from bdb27.combine_features import player_features
+from bdb27.oline import drive_models as dm
+from bdb27.oline.combine_features import player_features
 
 MIN_COVERAGE = 0.6  # drop features observed for < 60% of the modeled linemen
 

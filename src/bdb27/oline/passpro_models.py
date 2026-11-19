@@ -73,7 +73,7 @@ def drill_table(reps: pl.DataFrame) -> pl.DataFrame:
 
 def drill_break_side() -> pl.DataFrame:
     """For each drop rep: does the path break right (R) or left (L) of its initial set line?"""
-    from bdb27.combine_features import drill_frames
+    from bdb27.oline.combine_features import drill_frames
 
     f = drill_frames().filter(pl.col("drill") == "drop")
     rows = []

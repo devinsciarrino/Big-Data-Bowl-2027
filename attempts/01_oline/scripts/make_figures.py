@@ -1,9 +1,9 @@
 """Figures for the O-line writeup (writeup/oline_null.md) -> figures/*.png.
 
-    uv run python scripts/build_pulls.py && uv run python scripts/build_drive.py
-    uv run python scripts/analyze_drive.py && uv run python scripts/analyze_drive_ml.py
-    uv run python scripts/analyze_passpro.py
-    uv run python scripts/make_figures.py          # ~1 min
+    uv run python attempts/01_oline/scripts/build_pulls.py && uv run python attempts/01_oline/scripts/build_drive.py
+    uv run python attempts/01_oline/scripts/analyze_drive.py && uv run python attempts/01_oline/scripts/analyze_drive_ml.py
+    uv run python attempts/01_oline/scripts/analyze_passpro.py
+    uv run python attempts/01_oline/scripts/make_figures.py          # ~1 min
 
 Also writes figures/numbers.json: every number quoted in the writeup that isn't already in a
 results parquet, so the text can be checked against the code.
@@ -20,11 +20,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import polars as pl
 
-from bdb27 import alignment, passpro, pulls
-from bdb27.combine_features import drill_frames
 from bdb27.data import PROCESSED, ROOT
+from bdb27.oline import alignment, passpro, pulls
+from bdb27.oline.combine_features import drill_frames
 
-FIG = ROOT / "figures"
+FIG = ROOT / "attempts" / "01_oline" / "figures"
 DRIVE, PASS = PROCESSED / "drive", PROCESSED / "passpro"
 
 # Reference palette (light mode) and chart chrome.

@@ -1,6 +1,6 @@
 """Build the pull tables into data/processed/pulls/.
 
-    uv run python scripts/build_pulls.py
+    uv run python attempts/01_oline/scripts/build_pulls.py
 
 Outputs
 - ol_sides.parquet     : every Combine-OL T/G/C snap with inferred side and spot (LT..RT)
@@ -14,8 +14,8 @@ import time
 
 import polars as pl
 
-from bdb27 import alignment, pulls
 from bdb27.data import PROCESSED
+from bdb27.oline import alignment, pulls
 
 OUT = PROCESSED / "pulls"
 

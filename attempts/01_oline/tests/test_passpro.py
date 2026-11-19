@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from bdb27.passpro import principal_axis, redirect_metrics, reversals, set_metrics
+from bdb27.oline.passpro import principal_axis, redirect_metrics, reversals, set_metrics
 
 DT = 0.1
 

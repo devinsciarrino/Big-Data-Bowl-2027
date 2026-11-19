@@ -1,14 +1,14 @@
 """Pass protection: build drill/game metrics and test links A/B/C.
 
-    uv run python scripts/build_pulls.py      # sides (not required here, but keeps data fresh)
-    uv run python scripts/analyze_passpro.py  # ~1 min
+    uv run python attempts/01_oline/scripts/build_pulls.py      # sides (not required here, but keeps data fresh)
+    uv run python attempts/01_oline/scripts/analyze_passpro.py  # ~1 min
 
 Writes to data/processed/passpro/: combine_reps, game_snaps, players, links (.parquet).
 """
 
 import polars as pl
 
-from bdb27 import passpro, passpro_models
+from bdb27.oline import passpro, passpro_models
 
 OUT = passpro_models.PASSPRO
 

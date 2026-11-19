@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from bdb27.pulls import onset_index, rep_metrics, to_intrinsic
+from bdb27.oline.pulls import onset_index, rep_metrics, to_intrinsic
 
 DT = 0.1
 

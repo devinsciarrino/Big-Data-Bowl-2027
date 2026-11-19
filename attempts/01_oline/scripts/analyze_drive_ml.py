@@ -1,6 +1,6 @@
 """Flexible-model and engineered-feature check of Combine -> game drive-block signal.
 
-    uv run python scripts/analyze_drive_ml.py     # ~6 min
+    uv run python attempts/01_oline/scripts/analyze_drive_ml.py     # ~6 min
 
 Writes to data/processed/drive/:
 - combine_features.parquet : engineered features, all OL drills (one row per lineman)
@@ -12,9 +12,9 @@ Writes to data/processed/drive/:
 import numpy as np
 import polars as pl
 
-from bdb27 import drive_ml as ml
-from bdb27 import drive_models as dm
-from bdb27.combine_features import player_features
+from bdb27.oline import drive_ml as ml
+from bdb27.oline import drive_models as dm
+from bdb27.oline.combine_features import player_features
 
 
 def main() -> None:

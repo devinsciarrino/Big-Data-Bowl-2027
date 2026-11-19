@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from bdb27.alignment import SPACING, solve_slots
+from bdb27.oline.alignment import SPACING, solve_slots
 
 
 def line(slots, offset=12.3, jitter=()):

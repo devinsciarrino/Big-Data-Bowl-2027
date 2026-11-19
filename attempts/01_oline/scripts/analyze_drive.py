@@ -1,7 +1,7 @@
 """Fit Combine-trait -> game drive-block models and write results to data/processed/drive/.
 
-    uv run python scripts/build_pulls.py && uv run python scripts/build_drive.py
-    uv run python scripts/analyze_drive.py      # ~40 s
+    uv run python attempts/01_oline/scripts/build_pulls.py && uv run python attempts/01_oline/scripts/build_drive.py
+    uv run python attempts/01_oline/scripts/analyze_drive.py      # ~40 s
 
 Outputs
 - trait_models.parquet        : snap-level mixed models, every (spec, outcome, trait)
@@ -10,7 +10,7 @@ Outputs
 
 import polars as pl
 
-from bdb27 import drive_models as dm
+from bdb27.oline import drive_models as dm
 
 
 def main() -> None:

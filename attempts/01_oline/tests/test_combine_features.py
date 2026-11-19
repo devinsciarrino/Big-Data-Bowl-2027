@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from bdb27.combine_features import rep_features
+from bdb27.oline.combine_features import rep_features
 
 DT = 0.1
 

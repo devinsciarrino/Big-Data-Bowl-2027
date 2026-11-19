@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from bdb27.drive import drive_snap_metrics, forty_metrics, interp_time_at
+from bdb27.oline.drive import drive_snap_metrics, forty_metrics, interp_time_at
 
 DT = 0.1
 

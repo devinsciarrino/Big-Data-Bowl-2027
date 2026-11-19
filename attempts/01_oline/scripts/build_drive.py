@@ -1,6 +1,6 @@
 """Build the drive-block tables into data/processed/drive/.
 
-    uv run python scripts/build_drive.py
+    uv run python attempts/01_oline/scripts/build_drive.py
 
 Outputs
 - forty_reps.parquet  : one row per Combine OL 40 rep, start-of-run burst metrics
@@ -12,8 +12,8 @@ import time
 
 import polars as pl
 
-from bdb27 import drive, pulls
 from bdb27.data import PROCESSED
+from bdb27.oline import drive, pulls
 
 OUT = PROCESSED / "drive"
 
